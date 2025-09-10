@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Course Catalog</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #e74c3c;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            font-size: 2rem;
+        }
+        
+        .course-grid, .instructor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .course-card, .instructor-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover, .instructor-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .course-image, .instructor-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .course-info, .instructor-info {
+            padding: 20px;
+        }
+        
+        .course-info h3, .instructor-info h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .course-info p, .instructor-info p {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: #e74c3c;
+            font-size: 1.2rem;
+        }
+        
+        .detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .detail-image {
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+        }
+        
+        .detail-info {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .enrollment-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+        }
+        
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .detail-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">LearnHub</div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="courses">Courses</a></li>
+                    <li><a href="#" class="nav-link" data-page="course-details">Course Details</a></li>
+                    <li><a href="#" class="nav-link" data-page="instructors">Instructors</a></li>
+                    <li><a href="#" class="nav-link" data-page="enrollment">Enrollment</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <h1>Advance Your Career with Our Online Courses</h1>
+            <p>Discover a wide range of courses taught by industry experts. Learn at your own pace and get certified.</p>
+            <a href="#" class="btn nav-link" data-page="courses">Browse Courses</a>
+        </div>
+        
+        <div class="container">
+            <h2 class="section-title">Popular Courses</h2>
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="course-info">
+                        <h3>Web Development Bootcamp</h3>
+                        <p>Learn HTML, CSS, JavaScript and modern frameworks</p>
+                        <p class="price">$199.99</p>
+                        <a href="#" class="btn nav-link" data-page="course-details">View Details</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="course-info">
+                        <h3>Data Science Fundamentals</h3>
+                        <p>Master data analysis, visualization and machine learning</p>
+                        <p class="price">$249.99</p>
+                        <a href="#" class="btn nav-link" data-page="course-details">View Details</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="course-info">
+                        <h3>Digital Marketing Strategy</h3>
+                        <p>Learn SEO, social media marketing, and analytics</p>
+                        <p class="price">$179.99</p>
+                        <a href="#" class="btn nav-link" data-page="course-details">View Details</a>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="section-title">Why Choose Us?</h2>
+            <div class="detail-container">
+                <div>
+                    <h3>Expert Instructors</h3>
+                    <p>Our courses are taught by industry professionals with years of experience.</p>
+                    <a href="#" class="btn nav-link" data-page="instructors">Meet Our Instructors</a>
+                </div>
+                <div>
+                    <h3>Flexible Learning</h3>
+                    <p>Study at your own pace, from anywhere, and on any device.</p>
+                    <a href="#" class="btn nav-link" data-page="enrollment">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Page -->
+    <section id="courses" class="page">
+        <div class="container">
+            <h2 class="section-title">Our Courses</h2>
+            
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="course-info">
+                        <h3>Web Development Bootcamp</h3>
+                        <p>Comprehensive course covering HTML, CSS, JavaScript, React, Node.js and more.</p>
+                        <p><strong>Duration:</strong> 12 weeks</p>
+                        <p><strong>Level:</strong> Beginner to Advanced</p>
+                        <p class="price">$199.99</p>
+                        <a href="#" class="btn nav-link" data-page="course-details">View Details</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="course-info">
+                        <h3>Data Science Fundamentals</h3>
+                        <p>Learn Python, data analysis, visualization, statistics and machine learning.</p>
+                        <p><strong>Duration:</strong> 16 weeks</p>
+                        <p><strong>Level:</strong> Intermediate</p>
+                        <p class="price">$249.99</p>
+                        <a href="#" class="btn nav-link" data-page="course-details">View Details</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="course-info">
+                        <h3>Digital Marketing Strategy</h3>
+                        <p>Master SEO, social media marketing, content strategy and analytics.</p>
+                        <p><strong>Duration:</strong> 10 weeks</p>
+                        <p><strong>Level:</strong> Beginner to Intermediate</p>
+                        <p class="price">$179.99</p>
+                        <a href="#" class="btn nav-link" data-page="course-details">View Details</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="course-info">
+                        <h3>UX/UI Design Masterclass</h3>
+                        <p>Learn user research, wireframing, prototyping and design principles.</p>
+                        <p><strong>Duration:</strong> 14 weeks</p>
+                        <p><strong>Level:</strong> Beginner to Advanced</p>
+                        <p class="price">$219.99</p>
+                        <a href="#" class="btn nav-link" data-page="course-details">View Details</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1543286386-713bdd548da4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="course-info">
+                        <h3>Python Programming</h3>
+                        <p>From basics to advanced Python concepts and applications.</p>
+                        <p><strong>Duration:</strong> 8 weeks</p>
+                        <p><strong>Level:</strong> Beginner to Intermediate</p>
+                        <p class="price">$149.99</p>
+                        <a href="#" class="btn nav-link" data-page="course-details">View Details</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image" style="background-image: url('https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="course-info">
+                        <h3>Cloud Computing Essentials</h3>
+                        <p>Learn AWS, Azure, and Google Cloud platforms and services.</p>
+                        <p><strong>Duration:</strong> 12 weeks</p>
+                        <p><strong>Level:</strong> Intermediate</p>
+                        <p class="price">$229.99</p>
+                        <a href="#" class="btn nav-link" data-page="course-details">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Details Page -->
+    <section id="course-details" class="page">
+        <div class="container">
+            <h2 class="section-title">Web Development Bootcamp</h2>
+            
+            <div class="detail-container">
+                <div class="detail-image" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                <div class="detail-info">
+                    <h3>Course Overview</h3>
+                    <p>This comprehensive bootcamp will take you from beginner to advanced web developer. You'll learn the fundamentals of web development and modern frameworks used in the industry today.</p>
+                    
+                    <h4>What You'll Learn</h4>
+                    <ul>
+                        <li>HTML5 and CSS3 for modern web pages</li>
+                        <li>JavaScript and ES6+ features</li>
+                        <li>React.js for building user interfaces</li>
+                        <li>Node.js for server-side programming</li>
+                        <li>Database integration with MongoDB</li>
+                        <li>Deployment and DevOps basics</li>
+                    </ul>
+                    
+                    <h4>Course Details</h4>
+                    <p><strong>Duration:</strong> 12 weeks</p>
+                    <p><strong>Effort:</strong> 10-15 hours per week</p>
+                    <p><strong>Price:</strong> <span class="price">$199.99</span></p>
+                    <p><strong>Instructor:</strong> Sarah Johnson</p>
+                    
+                    <a href="#" class="btn nav-link" data-page="enrollment">Enroll Now</a>
+                </div>
+            </div>
+            
+            <div class="detail-info">
+                <h3>Curriculum</h3>
+                
+                <h4>Module 1: HTML & CSS Fundamentals</h4>
+                <p>Learn to structure web pages with HTML and style them with CSS, including Flexbox and Grid layouts.</p>
+                
+                <h4>Module 2: JavaScript Basics</h4>
+                <p>Master JavaScript fundamentals, DOM manipulation, and ES6 features.</p>
+                
+                <h4>Module 3: Advanced JavaScript</h4>
+                <p>Dive into asynchronous JavaScript, APIs, and modern JS patterns.</p>
+                
+                <h4>Module 4: React.js</h4>
+                <p>Build interactive user interfaces with React components, hooks, and state management.</p>
+                
+                <h4>Module 5: Backend with Node.js</h4>
+                <p>Create server-side applications with Node.js and Express framework.</p>
+                
+                <h4>Module 6: Databases</h4>
+                <p>Learn to work with MongoDB and integrate databases with your applications.</p>
+                
+                <h4>Module 7: Deployment</h4>
+                <p>Deploy your applications to cloud platforms and learn basic DevOps practices.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructors Page -->
+    <section id="instructors" class="page">
+        <div class="container">
+            <h2 class="section-title">Our Instructors</h2>
+            
+            <div class="instructor-grid">
+                <div class="instructor-card">
+                    <div class="instructor-image" style="background-image: url('https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');"></div>
+                    <div class="instructor-info">
+                        <h3>Sarah Johnson</h3>
+                        <p><strong>Web Development Expert</strong></p>
+                        <p>10+ years of experience in frontend and backend development. Former lead developer at TechCorp.</p>
+                        <p><strong>Courses:</strong> Web Development Bootcamp, JavaScript Mastery</p>
+                    </div>
+                </div>
+                
+                <div class="instructor-card">
+                    <div class="instructor-image" style="background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="instructor-info">
+                        <h3>Michael Chen</h3>
+                        <p><strong>Data Scientist</strong></p>
+                        <p>PhD in Data Analytics with 8 years of industry experience. Specialized in machine learning and AI.</p>
+                        <p><strong>Courses:</strong> Data Science Fundamentals, Python for Data Analysis</p>
+                    </div>
+                </div>
+                
+                <div class="instructor-card">
+                    <div class="instructor-image" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');"></div>
+                    <div class="instructor-info">
+                        <h3>Emily Rodriguez</h3>
+                        <p><strong>UX/UI Designer</strong></p>
+                        <p>Award-winning designer with 7 years of experience creating user-centered digital products.</p>
+                        <p><strong>Courses:</strong> UX/UI Design Masterclass, Design Thinking Workshop</p>
+                    </div>
+                </div>
+                
+                <div class="instructor-card">
+                    <div class="instructor-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80');"></div>
+                    <div class="instructor-info">
+                        <h3>David Kim</h3>
+                        <p><strong>Digital Marketing Specialist</strong></p>
+                        <p>12 years of experience helping brands grow their online presence through effective marketing strategies.</p>
+                        <p><strong>Courses:</strong> Digital Marketing Strategy, Social Media Marketing</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detail-info">
+                <h3>Why Learn From Our Instructors?</h3>
+                <p>Our instructors are industry professionals with years of practical experience. They bring real-world knowledge and insights to each course, ensuring you learn skills that are directly applicable in today's job market.</p>
+                
+                <p>Each instructor is carefully selected based on their expertise, teaching ability, and passion for sharing knowledge. They are committed to providing personalized feedback and support throughout your learning journey.</p>
+                
+                <a href="#" class="btn nav-link" data-page="courses">Explore Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enrollment Page -->
+    <section id="enrollment" class="page">
+        <div class="container">
+            <h2 class="section-title">Enroll in a Course</h2>
+            
+            <div class="enrollment-form">
+                <h3>Course Selection</h3>
+                <div class="form-group">
+                    <label for="course">Select Course</label>
+                    <select id="course">
+                        <option value="">-- Select a Course --</option>
+                        <option value="web-dev">Web Development Bootcamp - $199.99</option>
+                        <option value="data-science">Data Science Fundamentals - $249.99</option>
+                        <option value="digital-marketing">Digital Marketing Strategy - $179.99</option>
+                        <option value="ux-ui">UX/UI Design Masterclass - $219.99</option>
+                        <option value="python">Python Programming - $149.99</option>
+                        <option value="cloud">Cloud Computing Essentials - $229.99</option>
+                    </select>
+                </div>
+                
+                <h3>Personal Information</h3>
+                <div class="form-group">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number">
+                </div>
+                
+                <h3>Payment Information</h3>
+                <div class="form-group">
+                    <label for="card-name">Name on Card</label>
+                    <input type="text" id="card-name" placeholder="Enter name as shown on card">
+                </div>
+                
+                <div class="form-group">
+                    <label for="card-number">Card Number</label>
+                    <input type="text" id="card-number" placeholder="Enter card number">
+                </div>
+                
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <label for="expiry">Expiry Date</label>
+                        <input type="text" id="expiry" placeholder="MM/YY">
+                    </div>
+                    <div>
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="CVV">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Additional Notes (Optional)</label>
+                    <textarea id="message" placeholder="Any special requests or questions"></textarea>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%;">Complete Enrollment</button>
+            </div>
+            
+            <div class="detail-info">
+                <h3>Enrollment Benefits</h3>
+                <ul>
+                    <li>Full access to all course materials</li>
+                    <li>Certificate of completion</li>
+                    <li>Q&A support with instructors</li>
+                    <li>Lifetime access to course updates</li>
+                    <li>Access to student community</li>
+                    <li>30-day money-back guarantee</li>
+                </ul>
+                
+                <p>Have questions about enrollment? <a href="#">Contact our support team</a> for assistance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 LearnHub Online Course Catalog. All rights reserved.</p>
+            <p>123 Education Street, Knowledge City | Email: info@learnhub.com | Phone: (123) 456-7890</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple navigation between pages
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Hide all pages
+                    pages.forEach(page => {
+                        page.classList.remove('active');
+                    });
+                    
+                    // Show target page
+                    document.getElementById(targetPage).classList.add('active');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
